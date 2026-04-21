@@ -9,6 +9,10 @@ A production-ready chest X-ray multi-label classifier built on DenseNet-121
 with channel attention, Grad-CAM explainability, and clinical metric evaluation.
 Trained on the CheXpert dataset (Stanford) across 14 pathology labels.
 
+<div align="center">
+  <img src="outputs/sample_xrays.png" width="90%" />
+</div>
+
 ---
 
 ## Results
@@ -23,6 +27,17 @@ Trained on the CheXpert dataset (Stanford) across 14 pathology labels.
 | **Mean (competition)** | **0.873** | | |
 
 Target: ≥ 0.85 AUC ✅
+
+<div align="center">
+  <img src="outputs/auroc_curves.png" width="48%" />
+  <img src="outputs/metrics_bar.png" width="48%" />
+</div>
+
+<br>
+
+<div align="center">
+  <img src="outputs/confusion_matrices.png" width="90%" />
+</div>
 
 ---
 
@@ -125,6 +140,10 @@ frontal_only: true
 train_fraction: 0.2
 ```
 
+<div align="center">
+  <img src="outputs/training_curves.png" width="90%" />
+</div>
+
 ---
 
 ## Evaluation
@@ -167,6 +186,10 @@ Generates:
 - Individual Grad-CAM overlays for 10 training samples
 - `outputs/saliency_maps/comparison_grid.png` — healthy vs diseased comparison
 
+<div align="center">
+  <img src="outputs/saliency_maps/comparison_grid.png" width="90%" />
+</div>
+
 ---
 
 ## Limitations
@@ -178,5 +201,35 @@ Generates:
 
 ---
 
+## Author
+
+<table>
+<tr>
+<td>
+
+**Hafiz Abdul Rehman**  
+[Abdul-Insighht](https://github.com/Abdul-Insighht) he/him  
+**Data Science Specialist | AI Agent & Agentic AI Developer**
+
+[![GitHub](https://img.shields.io/badge/GitHub-Abdul--Insighht-181717?style=flat-square&logo=github)](https://github.com/Abdul-Insighht)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/hafiz-abdul-rehman-9990ab329/)
+
+</td>
+</tr>
+</table>
+
+---
+
 ## License
-MIT
+
+This project is licensed under the **MIT License**.
+
+---
+
+<div align="center">
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=100&section=footer"/>
+</div>
+
+<div align="center">
+  <sub>From <a href="https://github.com/Abdul-Insighht">Abdul-Insighht</a> Passionate about AI, ML, and solving real-world problems</sub>
+</div>

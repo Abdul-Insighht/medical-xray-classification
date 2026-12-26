@@ -1,18 +1,28 @@
 # Explainable CheXpert Chest X-Ray Classification (DenseNet-121 + Channel Attention)
 
-Multi-label chest radiograph pathology classifier across **14 CheXpert labels** built with **PyTorch**, **DenseNet-121 with Channel Attention**, **Albumentations**, **Grad-CAM / Captum** saliency attribution, and threshold-calibrated clinical evaluation (`main.py`, `configs/config.yaml`, `src/`).
+Multi-label chest radiograph pathology classifier across **14 CheXpert labels** built with **PyTorch**, **DenseNet-121 with Channel Attention**, **Albumentations**, **Grad-CAM / Captum** saliency attribution, and threshold-calibrated clinical evaluation.
 
 ## Overview
-Automated chest X-ray triage requires both high diagnostic discrimination on key pathologies and visual interpretability for clinicians. This system trains a two-phase attention-augmented DenseNet-121 model on frontal CheXpert radiographs and produces per-label ROC-AUC, PR, F1-calibrated decision thresholds, and saliency attribution grids.
+Automated chest X-ray triage requires both strong diagnostic discrimination and visual interpretability for clinicians. This system trains a two-phase attention-augmented DenseNet-121 model on frontal CheXpert radiographs and produces per-pathology ROC-AUC, precision-recall, F1-calibrated decision thresholds, and saliency attribution grids.
 
 ## Key Features & What Makes It Different
-- **DenseNet-121 + Channel Attention (`configs/config.yaml`)**: Enhances standard DenseNet-121 feature maps with channel attention across 14 CheXpert pathologies (`image_size: 160`, `frontal_only: true`, `uncertainty_policy: "ones"`).
-- **Two-Phase Transfer Learning**: Trains for `3` frozen-backbone epochs (`epochs_frozen: 3`) followed by `10` full fine-tuning epochs (`epochs_finetune: 10`, `batch_size: 64`).
-- **Clinical Interpretability**: Generates **Grad-CAM** & **Captum** saliency maps (`outputs/saliency_maps/comparison_grid.png`) alongside view-specific reports (`view1_frontal_report.txt`, `view2_lateral_report.txt`, `view3_lateral_report.txt`).
-- **Threshold Calibration (`outputs/thresholds.json`)**: Optimizes per-pathology classification thresholds rather than using a naive `0.5` cutoff.
+- **Channel-Attention DenseNet-121**: Augments DenseNet-121 feature maps with channel attention across 14 CheXpert pathologies using frontal radiographs (`160x160`, uncertainty policy `"ones"`).
+- **Two-Phase Transfer Learning**: Trains a frozen backbone (`3` epochs) before full end-to-end fine-tuning (`10` epochs, batch size `64`) for stable convergence.
+- **Clinical Saliency Attribution**: Generates **Grad-CAM** and **Captum** heatmaps highlighting the anatomical regions driving each prediction.
+- **Per-Label Threshold Calibration**: Optimizes individual decision thresholds per pathology rather than relying on a uniform `0.5` cutoff.
 
-## Results (`outputs/reports/evaluation_report.txt` & `outputs/metrics.csv`)
-Evaluated on **202 CheXpert validation samples** (`160x160`, `uncertainty_policy: ones`), achieving a **Mean CheXpert-5 Competition AUC of `0.8730`** (exceeding the `>= 0.85` target):
+## System Pipeline
+```mermaid
+flowchart LR
+  A["CheXpert Frontal Radiographs (160x160)"] --> B["Albumentations Augmentation"]
+  B --> C["DenseNet-121 + Channel Attention"]
+  C --> D["2-Phase Training (Frozen -> Fine-Tune)"]
+  D --> E["Threshold Calibration & AUROC Evaluation"]
+  D --> F["Grad-CAM / Captum Saliency Maps"]
+```
+
+## Results
+Evaluated on **202 CheXpert validation samples**, achieving a **Mean CheXpert-5 Competition AUC of `0.8730`** (exceeding the `>= 0.85` clinical target):
 
 | Competition Label | AUC | Sensitivity | Specificity | F1-Score | Optimal Threshold |
 |---|---|---|---|---|---|
@@ -21,8 +31,8 @@ Evaluated on **202 CheXpert validation samples** (`160x160`, `uncertainty_policy
 | **Consolidation** | `0.878` | `0.969` | `0.629` | `0.492` | `0.427` |
 | **Cardiomegaly** | `0.852` | `0.864` | `0.728` | `0.713` | `0.341` |
 | **Atelectasis** | `0.823` | `0.853` | `0.654` | `0.699` | `0.408` |
-| *Additional Highlight: Lung Opacity* | `0.894` | `0.795` | `0.859` | `0.838` | `0.432` |
-| *Additional Highlight: No Finding* | `0.921` | `1.000` | `0.739` | `0.531` | `0.679` |
+| *Lung Opacity* | `0.894` | `0.795` | `0.859` | `0.838` | `0.432` |
+| *No Finding* | `0.921` | `1.000` | `0.739` | `0.531` | `0.679` |
 
 ![AUROC Curves](./outputs/auroc_curves.png)
 ![Saliency Maps](./outputs/saliency_maps/comparison_grid.png)
@@ -30,9 +40,9 @@ Evaluated on **202 CheXpert validation samples** (`160x160`, `uncertainty_policy
 ## Project Structure
 ```
 medical-xray-classification/
-├── configs/config.yaml                   # Dataset, DenseNet-121+Attention, and 2-phase training config
-├── src/                                  # Model (CheXpertModel), dataset, and evaluation modules
-├── main.py                               # Training, evaluation, and saliency generation entrypoint
+├── configs/config.yaml                   # Dataset, DenseNet-121+Attention, and training config
+├── src/                                  # Model, dataset, and evaluation modules
+├── main.py                               # Training, evaluation, and saliency entrypoint
 ├── outputs/
 │   ├── metrics.csv                       # Per-label AUC, AP, sensitivity, specificity, F1, threshold
 │   ├── reports/evaluation_report.txt     # CheXpert-5 & 14-label clinical evaluation summary
@@ -55,7 +65,7 @@ python main.py
 ```
 
 ## Limitations & Future Work
-- `Fracture` had insufficient positive validation samples in the 202-image split (`nan` in `evaluation_report.txt`), and `Lung Lesion` (`AUC 0.124`) reflects severe class imbalance. Scaling to higher resolution (`224x224` / `320x320`) with focal/class-balanced loss is a natural next step.
+- `Fracture` had insufficient positive validation examples in the 202-image split, and `Lung Lesion` (`AUC 0.124`) reflects class imbalance; scaling input resolution and applying focal loss is planned.
 
 ## Author
 **Hafiz Abdul Rehman** — [GitHub](https://github.com/Abdul-Insighht) · [LinkedIn](https://www.linkedin.com/in/hafiz-abdul-rehman-9990ab329/)

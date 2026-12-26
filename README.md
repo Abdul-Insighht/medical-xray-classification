@@ -1,5 +1,10 @@
 # Explainable CheXpert Chest X-Ray Classification (DenseNet-121 + Channel Attention)
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-DenseNet--121%20%2B%20Attention-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Mean AUC](https://img.shields.io/badge/CheXpert--5%20Mean%20AUC-0.8730-success)](./outputs/reports/evaluation_report.txt)
+
+
 Multi-label chest radiograph pathology classifier across **14 CheXpert labels** built with **PyTorch**, **DenseNet-121 with Channel Attention**, **Albumentations**, **Grad-CAM / Captum** saliency attribution, and threshold-calibrated clinical evaluation.
 
 ## Overview
@@ -69,3 +74,13 @@ python main.py
 
 ## Author
 **Hafiz Abdul Rehman** — [GitHub](https://github.com/Abdul-Insighht) · [LinkedIn](https://www.linkedin.com/in/hafiz-abdul-rehman-9990ab329/)
+
+## Citation
+```bibtex
+@misc{rehman2026chexpertattention,
+  title={Explainable CheXpert Chest X-Ray Classification with Channel-Attention DenseNet-121},
+  author={Rehman, Hafiz Abdul},
+  year={2026},
+  howpublished={\url{https://github.com/Abdul-Insighht/medical-xray-classification}}
+}
+```
